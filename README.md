@@ -20,7 +20,7 @@ Open R in this folder and run `source("run_all.R")`. Results are written to `out
 |---|---|
 | `00_setup.R` | Packages, file locations, helper functions, model terms |
 | `01_prepare_data.R` | Analytic sample (N = 1,816) and person-period file (4,301 person-waves) |
-| `02_descriptives.R` | Tables 2, 3, and S2; reliabilities; Figure 2 |
+| `02_descriptives.R` | Tables 2, 3, S2, and S5; reliabilities; Figure 2 |
 | `03_main_models.R` | Table 4, Wald tests, minimum detectable effects, Figure 3 |
 | `04_time_varying_associations.R` | Wave-specific hazard ratios |
 | `05_exploratory_interactions.R` | Tables S3 and S4 |

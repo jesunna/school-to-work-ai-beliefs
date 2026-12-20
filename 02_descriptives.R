@@ -29,6 +29,13 @@ tabS2 <- bind_rows(lapply(names(v), function(n) {
              SMD = (mean(i, na.rm = TRUE) - mean(o, na.rm = TRUE)) / sqrt((var(i, na.rm = TRUE) + var(o, na.rm = TRUE)) / 2), p = p) }))
 save_csv(tabS2, "tableS2_selection.csv")
 
+# ---- Table S5: correlations among the focal variables and covariates ----
+yes_no <- function(x) ifelse(x == "missing", NA, as.numeric(x == "yes"))
+X <- with(df, data.frame(ai_threat, human_unique, barriers, selfeff, gpa, par_univ = yes_no(par_univ), capital = yes_no(capital), intern = yes_no(intern),
+  female = as.numeric(gender_f == "female"), vocational = as.numeric(school_f == "junior"), entry_2017 = as.numeric(entry_f == "2017"), entry_2019 = as.numeric(entry_f == "2019"), leave_w4))
+tabS5 <- outer(seq_along(X), seq_along(X), Vectorize(function(i, j) { if (j >= i) return(""); r <- cor.test(X[[i]], X[[j]]); sprintf("%.2f%s", r$estimate, star(r$p.value)) }))
+save_csv(data.frame(variable = names(X), n = colSums(!is.na(X)), tabS5), "tableS5_correlations.csv")
+
 # ---- Kaplan-Meier estimates and Figure 2 ----
 df$w <- df$wt4 / mean(df$wt4)
 cum <- function(f) round(100 * (1 - summary(f)$surv), 1)

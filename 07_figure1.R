@@ -15,11 +15,11 @@ dash <- function(x, y, xe, ye) { k <- .12 / sqrt((xe - x)^2 + (ye - y)^2)   # da
        ar(xe - k * (xe - x), ye - k * (ye - y), xe, ye)) }
 p <- ggplot() +
   geom_rect(data = box, aes(xmin = x - w/2, xmax = x + w/2, ymin = y - h/2, ymax = y + h/2, fill = I(fill)), color = "grey25", linewidth = .4) +
-  geom_text(data = box, aes(x, y, label = lab), size = 3.1, lineheight = .95) +
+  geom_text(data = box, aes(x, y, label = lab), size = 3.6, lineheight = .95) +
   ar(2.55, 4.2, 4.45, 3.15) + ar(2.55, 3.0, 4.45, 3.0) + ar(2.55, 1.8, 4.45, 2.85) +
   dash(2.4, 2.2, 2.95, 2.99) + dash(2.55, 2.02, 3.9, 3.45) +
   dash(2.55, 3.3, 3.12, 3.89) +
-  annotate("text", x = 1.25, y = 2.4, label = "exploratory moderation (dashed)", size = 2.6, fontface = "italic", hjust = .5) +
+  annotate("text", x = 1.25, y = 2.4, label = "exploratory moderation (dashed)", size = 2.9, fontface = "italic", hjust = .5) +
   ar(3.5, 5.0, 5.0, 3.45) + ar(3.5, 0.8, 5.0, 2.55) +
-  coord_cartesian(xlim = c(0.2, 6.8), ylim = c(0, 5.8)) + theme_void()
-ggsave("output/figure1_conceptual_model.png", p, width = 7.5, height = 4.6, dpi = 300, bg = "white")
+  coord_cartesian(xlim = c(0.2, 6.8), ylim = c(0.04, 5.76), expand = FALSE) + theme_void()
+ggsave("output/figure1_conceptual_model.png", p, width = 7.5, height = 3.254, dpi = 300, bg = "white")
