@@ -1,17 +1,19 @@
-# Table 4 (Models 1-6), Wald tests, minimum detectable effects, and Figure 3.
+# Table 4 (Models 1-7), Wald tests, minimum detectable effects, and Figure 3.
 source("00_setup.R"); d <- readRDS("output/analysis_data.rds"); df <- d$df; pp <- d$pp; des <- make_design(pp)
 rhs <- list(M1 = controls, M2 = paste("ai_threat_z +", controls), M3 = paste("ai_threat_z + human_unique_z +", controls), M4 = model4,
-            M5 = paste(model4, "+ ai_threat_z:barriers_z"), M6 = paste(model4, "+ ai_threat_z:barriers_z + human_unique_z:barriers_z"))
+            M5 = paste(model4, "+ ai_threat_z:barriers_z"), M6 = paste(model4, "+ ai_threat_z:barriers_z + human_unique_z:barriers_z"),
+            M7 = paste(model4, "+ ai_threat_z:human_unique_z"))   # Model 7 adds its interaction to Model 4
 fits <- parallel::mclapply(rhs, fit_dt, design = des, mc.cores = if (.Platform$OS.type == "windows") 1 else 3)
 co <- bind_rows(Map(hr_table, fits, names(fits)))
 save_csv(co, "table4_all_coefficients.csv")
 save_csv(co %>% mutate(cell = sprintf("%.3f%s [%.3f, %.3f]", HR, star(p), lo, hi)) %>% select(term, model, cell) %>% pivot_wider(names_from = model, values_from = cell, values_fill = ""), "table4.csv")
-added <- c(M2 = "ai_threat_z", M3 = "human_unique_z", M4 = "barriers_z", M5 = "ai_threat_z:barriers_z", M6 = "human_unique_z:barriers_z")
+added <- c(M2 = "ai_threat_z", M3 = "human_unique_z", M4 = "barriers_z", M5 = "ai_threat_z:barriers_z", M6 = "human_unique_z:barriers_z", M7 = "ai_threat_z:human_unique_z")
 tests <- c(sapply(names(added), function(m) wald_p(fits[[m]], as.formula(paste("~", added[[m]])))),
            field_M4 = wald_p(fits$M4, ~field), all_added_covariates_M4 = wald_p(fits$M4, as.formula(paste("~", covs))))
 save_csv(data.frame(test = names(tests), p = tests), "table4_wald_tests.csv")
 save_csv(rbind(data.frame(interaction = added[["M5"]], t(min_detectable(fits$M6, added[["M5"]]))),
-               data.frame(interaction = added[["M6"]], t(min_detectable(fits$M6, added[["M6"]])))), "minimum_detectable_effects.csv")
+               data.frame(interaction = added[["M6"]], t(min_detectable(fits$M6, added[["M6"]]))),
+               data.frame(interaction = added[["M7"]], t(min_detectable(fits$M7, added[["M7"]])))), "minimum_detectable_effects.csv")
 
 # Association of human uniqueness belief before and after adjusting only for the self-efficacy proxy
 b0 <- paste(paste(focal, collapse = " + "), "+ left_school +", baseline)
@@ -32,7 +34,7 @@ curve <- function(var, val) {
 }
 cur <- bind_rows(lapply(focal, function(v) bind_rows(curve(v, -1), curve(v, 1))))
 save_csv(cur, "figure3_adjusted_curves.csv")
-cur$predictor <- factor(cur$predictor, focal, c("AI threat perception", "Human uniqueness belief", "Perceived credential barriers"))
+cur$predictor <- factor(cur$predictor, focal, c("AI threat perception", "Human uniqueness belief", "Perceived educational credential barriers"))
 fig3 <- ggplot(cur, aes(wave, surv, colour = level, fill = level)) + geom_ribbon(aes(ymin = lo, ymax = hi), alpha = .15, colour = NA) + geom_line(linewidth = .9) + geom_point() + facet_wrap(~predictor) +
   scale_colour_manual(values = c("#1F4E79", "#8AA9C9"), name = NULL) + scale_fill_manual(values = c("#1F4E79", "#8AA9C9"), name = NULL) +
   scale_x_continuous(labels = function(x) paste0("W", x)) + scale_y_continuous(limits = c(0, 1), labels = scales::percent) + labs(x = NULL, y = "Proportion not yet employed") + theme_minimal() + theme(legend.position = "bottom")

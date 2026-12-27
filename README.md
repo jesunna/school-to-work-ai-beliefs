@@ -20,14 +20,16 @@ Open R in this folder and run `source("run_all.R")`. Results are written to `out
 |---|---|
 | `00_setup.R` | Packages, file locations, helper functions, model terms |
 | `01_prepare_data.R` | Analytic sample (N = 1,816) and person-period file (4,301 person-waves) |
-| `02_descriptives.R` | Tables 2, 3, S2, and S5; reliabilities; Figure 2 |
+| `02_descriptives.R` | Tables 1, 3, S2, and S3; reliabilities; Figure 2 |
 | `03_main_models.R` | Table 4, Wald tests, minimum detectable effects, Figure 3 |
 | `04_time_varying_associations.R` | Wave-specific hazard ratios |
-| `05_exploratory_interactions.R` | Tables S3 and S4 |
+| `05_exploratory_interactions.R` | Follow-up tests for Model 7 of Table 4; Table S4 |
 | `06_robustness.R` | Robustness analyses, subpopulation check, original Cox model |
 | `07_figure1.R` | Figure 1 |
 
-Table 1 and Table S1 describe constructs and survey items and need no code.
+Table 2 and Table S1 describe constructs and survey items and need no code.
+
+Figures 2 and 3 are drawn from the same estimates as the figures in the article; titles, panel labels, and legend placement differ slightly from the published versions.
 
 ## Software
 
